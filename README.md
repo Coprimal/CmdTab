@@ -22,6 +22,15 @@ Cmd+Tab between windows, not apps, on macOS.
 - Hotkey ⌘ Tab, ⌥ Tab or ⌃ Tab. Windows from the screen under the pointer or all screens.
 - Themes, sizes, start at login, updates through Sparkle. Everything is in Settings.
 
+## Install
+
+Download the `.dmg` from [Releases](https://github.com/Coprimal/CmdTab/releases/latest) and drag CmdTab to
+`/Applications`, or install it with [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask coprimal/tap/cmdtab
+```
+
 ## Requirements
 
 - macOS 15 or later, Apple silicon. Tested on macOS 27 only.
