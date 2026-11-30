@@ -3,6 +3,16 @@
     <channel>
         <title>CmdTab</title>
         <item>
+            <title>0.1.4</title>
+            <pubDate>Mon, 30 Nov 2026 13:05:31 -0600</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/Coprimal/CmdTab/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>0.1.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/Coprimal/CmdTab/releases/download/v0.1.4/CmdTab-0.1.4.zip" length="2929325" type="application/octet-stream" sparkle:edSignature="gPr9W6ymAKpEcPbYPp5cZ4NmNagEyu0ijNgz9+g8ZbIIiUaeNlb7B9xbVklMGHyRyxf7lJDjTzrveQlL8zMQAw=="/>
+        </item>
+        <item>
             <title>0.1.3</title>
             <pubDate>Wed, 18 Nov 2026 09:45:43 -0600</pubDate>
             <sparkle:fullReleaseNotesLink>https://github.com/Coprimal/CmdTab/releases</sparkle:fullReleaseNotesLink>
