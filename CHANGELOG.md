@@ -4,6 +4,11 @@ All notable changes to CmdTab are listed here. `scripts/publish-release.sh` uses
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-30
+
+### Fixed
+- The switcher now lists the windows of apps that run without a Dock icon, such as VMPal virtual machines.
+
 ## [0.1.3] - 2026-11-18
 
 ### Changed
