@@ -27,8 +27,8 @@ enum WindowState: Sendable {
 /// Decides which windows the switcher lists. Pure: window bounds, display bounds and the mouse location
 /// share one global top-left space, so nothing is flipped here.
 enum WindowFilter {
-    /// On screen, layer 0, alpha > 0, at least 100 x 100 points, owned by a regular app, and switchable (not a
-    /// sheet, as far as `isSwitchable` knows). The order is kept.
+    /// On screen, layer 0, alpha > 0, at least 100 x 100 points, owned by an app of `regularPIDs`, and switchable
+    /// (not a sheet, as far as `isSwitchable` knows). The order is kept.
     static func admitted(
         _ all: [WindowSnapshot], regularPIDs: Set<pid_t>, isSwitchable: (CGWindowID) -> Bool = { _ in true }
     ) -> [WindowSnapshot] {
@@ -38,10 +38,11 @@ enum WindowFilter {
         }
     }
 
-    /// The off-screen windows to list: layer 0, at least 100 x 100 points, owned by a regular app, and either a
-    /// known window of a hidden app (`showHidden`) or a minimized window (`showMinimized`); a minimized window of a
-    /// hidden app is listed when either toggle allows it. AX only lists the current Space's windows, so an off-screen
-    /// window the classifier does not know (on another Space, or a helper window) is never listed. The order is kept.
+    /// The off-screen windows to list: layer 0, at least 100 x 100 points, owned by an app of `regularPIDs`, and
+    /// either a known window of a hidden app (`showHidden`) or a minimized window (`showMinimized`); a minimized window
+    /// of a hidden app is listed when either toggle allows it. AX only lists the current Space's windows, so an
+    /// off-screen window the classifier does not know (on another Space, or a helper window) is never listed. The
+    /// order is kept.
     static func offScreen(
         _ all: [WindowSnapshot], regularPIDs: Set<pid_t>, hiddenPIDs: Set<pid_t>, showMinimized: Bool,
         showHidden: Bool, isMinimized: (CGWindowID) -> Bool, isKnownWindow: (CGWindowID) -> Bool

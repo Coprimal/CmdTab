@@ -5,7 +5,9 @@ import AppKit
 /// WindowServer and workspace reads: no Accessibility call, and no filtering (that is `WindowFilter`).
 enum WindowSource {
     /// `all` is front to back; with `includeOffScreen` it also holds the off-screen windows (minimized, of hidden
-    /// apps, on other Spaces), each with `isOnScreen` false. `hiddenPIDs` are the regular apps that are hidden.
+    /// apps, on other Spaces), each with `isOnScreen` false. `regularPIDs` are the apps that may own a listed window:
+    /// regular and accessory ones (a VMPal VM's window belongs to an accessory process, its Dock icon to a stub app
+    /// with no window). `hiddenPIDs` are those of them that are hidden.
     /// `displays` and `mouse` share the windows' global top-left space. `mouseDisplay` is the display under the
     /// mouse: the first one when the mouse is on none, as in `WindowFilter.list`.
     @MainActor
@@ -14,7 +16,7 @@ enum WindowSource {
         displays: [CGRect], mouse: CGPoint, mouseDisplay: CGDirectDisplayID
     ) {
         let workspace = NSWorkspace.shared
-        let regularApps = workspace.runningApplications.filter { $0.activationPolicy == .regular }
+        let regularApps = workspace.runningApplications.filter { $0.activationPolicy != .prohibited }
         let regularPIDs = Set(regularApps.map(\.processIdentifier))
         let hiddenPIDs = Set(regularApps.filter(\.isHidden).map(\.processIdentifier))
 
