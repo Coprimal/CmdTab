@@ -33,7 +33,7 @@ brew install --cask coprimal/tap/cmdtab
 
 ## Requirements
 
-- macOS 15 or later, Apple silicon. Tested on macOS 27 only.
+- macOS 15 or later, on Apple silicon or Intel. Tested on macOS 27 only (the Intel build under Rosetta only).
 - **Accessibility** (required) to list and focus windows.
 - **Screen Recording** (optional) for thumbnails and titles; applies after a restart.
 

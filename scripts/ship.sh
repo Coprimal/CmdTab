@@ -22,7 +22,7 @@
 # Usage:
 #   scripts/ship.sh
 #   NOTARY_PROFILE=my-profile scripts/ship.sh
-#   ARCHS="arm64 x86_64" GH_REPO=owner/repo scripts/ship.sh
+#   ARCHS=arm64 GH_REPO=owner/repo scripts/ship.sh
 #
 set -euo pipefail
 

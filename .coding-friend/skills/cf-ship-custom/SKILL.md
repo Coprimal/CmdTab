@@ -11,7 +11,7 @@ sign → Sparkle helper re-sign → notarize + staple → zip + DMG → GitHub R
 Homebrew cask (`Casks/cmdtab.rb` in the tap `Coprimal/homebrew-tap`, `brew install --cask coprimal/tap/cmdtab`).
 The only CI is `.github/workflows/pages.yml`: the appcast is `appcast.xml` committed on `main`, and
 each push of it deploys it to `https://cmdtab.coprimal.dev/appcast.xml` (`SUFeedURL`). The app
-runs on macOS 15.0 and later on Apple silicon (release builds are arm64 only); releases are built
+runs on macOS 15.0 and later on Apple silicon and Intel (release builds are universal); releases are built
 with Xcode 27+ (the project is generated for Xcode 27).
 
 This **Before** section handles prep (commits → version → changelog → file updates). The

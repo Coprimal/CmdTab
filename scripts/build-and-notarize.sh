@@ -32,7 +32,7 @@
 #   scripts/build-and-notarize.sh
 #   NOTARY_PROFILE=my-profile scripts/build-and-notarize.sh
 #   TEAM_ID=ABCDE12345 scripts/build-and-notarize.sh
-#   ARCHS="arm64 x86_64" scripts/build-and-notarize.sh   # universal (default: arm64 only)
+#   ARCHS=arm64 scripts/build-and-notarize.sh   # one architecture (default: universal, "arm64 x86_64")
 #
 set -euo pipefail
 
@@ -48,7 +48,7 @@ APP="$EXPORT_DIR/CmdTab.app"
 MIN_MACOS="15.0"   # CmdTab's minimum macOS (project.yml deploymentTarget) - guarded below
 TEAM_ID="${TEAM_ID:-86H6CNLN4C}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-apple-notary}"
-ARCHS="${ARCHS:-arm64}"
+ARCHS="${ARCHS:-arm64 x86_64}"
 SIGN_ID="Developer ID Application"
 
 # Submit to Apple and FAIL the script on anything other than "Accepted". notarytool exits 0

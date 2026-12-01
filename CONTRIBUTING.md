@@ -25,7 +25,7 @@ xcodebuild -project CmdTab.xcodeproj -scheme CmdTab -configuration Debug test
 
   An ad hoc build loses its permission grants on every rebuild: remove CmdTab from the Accessibility list in System Settings and grant it again.
 - **Tests** are hostless: `CmdTabTests` compiles `WindowFilter.swift` and `SwitcherSession.swift` directly, so tests never launch CmdTab or touch the system hotkeys. Keep logic you want to test in pure, AppKit-free files like these and add them to the test target's `sources` in `project.yml`.
-- **Intel**: release builds are arm64 only. `ARCHS="arm64 x86_64"` on `scripts/build-and-notarize.sh` or `scripts/ship.sh` gives a universal build, never run on an Intel Mac so far.
+- **Intel**: release builds are universal (`arm64 x86_64`). The Intel slice was checked under Rosetta, never on an Intel Mac so far. `ARCHS=arm64` on `scripts/build-and-notarize.sh` or `scripts/ship.sh` builds one architecture only.
 
 ## Project layout
 
