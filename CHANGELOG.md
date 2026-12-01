@@ -4,6 +4,11 @@ All notable changes to CmdTab are listed here. `scripts/publish-release.sh` uses
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-01
+
+### Added
+- CmdTab now runs on Intel Macs: the release is a universal build for Apple silicon and Intel. `brew install --cask` also works on Intel.
+
 ## [0.1.4] - 2026-11-30
 
 ### Fixed
